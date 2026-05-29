@@ -2,7 +2,7 @@
 
 An invitation link that does not allow the user to click `Nope!`.
 
-This is a single-file HTML prank invitation page for asking a friend to hang out. The page uses a kawaii pastel pink design, a friendly success message, and a playful `Nope!` button that jumps to random visible positions when the user tries to click or hover near it.
+This is a single-file HTML prank invitation page for asking a friend/partner to hang out. The page uses a kawaii pastel pink design, a friendly success message, and a playful `Nope!` button that jumps to random visible positions when the user tries to click or hover near it.
 
 ## Features
 
