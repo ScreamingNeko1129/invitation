@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kawaii Hangout Invitation</title>
+  <style>
+    :root {
+      --pink-50: #fff3f8;
+      --pink-100: #ffe1ee;
+      --pink-200: #ffc4dc;
+      --pink-400: #ff79ac;
+      --pink-500: #ff5c9a;
+      --lavender: #d9c7ff;
+      --peach: #ffd8be;
+      --mint: #c9f7e4;
+      --cream: #fffaf2;
+      --ink: #5b4050;
+      --soft-ink: #876879;
+      --shadow: 0 24px 70px rgba(255, 92, 154, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 216, 190, 0.86) 0 10%, transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(217, 199, 255, 0.82) 0 11%, transparent 29%),
+        radial-gradient(circle at 82% 84%, rgba(201, 247, 228, 0.75) 0 10%, transparent 27%),
+        linear-gradient(135deg, var(--pink-50), var(--pink-100) 48%, #fff8fb);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .sparkle,
+    .bubble,
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sparkle {
+      color: #fff;
+      font-size: clamp(18px, 3vw, 34px);
+      text-shadow: 0 5px 18px rgba(255, 92, 154, 0.28);
+      animation: floaty 5.2s ease-in-out infinite;
+    }
+
+    .sparkle.one {
+      left: 10vw;
+      top: 18vh;
+    }
+
+    .sparkle.two {
+      right: 13vw;
+      top: 25vh;
+      animation-delay: -1.4s;
+    }
+
+    .sparkle.three {
+      left: 16vw;
+      bottom: 18vh;
+      animation-delay: -2.2s;
+    }
+
+    .bubble {
+      width: 130px;
+      aspect-ratio: 1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 0 26px rgba(255, 255, 255, 0.54);
+      animation: drift 8s ease-in-out infinite;
+    }
+
+    .bubble.one {
+      left: 7vw;
+      bottom: 8vh;
+    }
+
+    .bubble.two {
+      right: 8vw;
+      top: 9vh;
+      width: 96px;
+      animation-delay: -3s;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(94vw, 520px);
+      padding: clamp(28px, 6vw, 54px);
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      border-radius: 30px;
+      background: rgba(255, 250, 252, 0.84);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .mascot {
+      display: grid;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border: 5px solid #fff;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #fff, #ffe8f2);
+      box-shadow: 0 16px 36px rgba(255, 121, 172, 0.32);
+      font-size: 44px;
+      animation: bob 2.8s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--pink-500);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(2.1rem, 8vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 34rem;
+      margin: 16px auto 0;
+      color: var(--soft-ink);
+      font-size: clamp(1rem, 2.8vw, 1.18rem);
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+      min-height: 56px;
+    }
+
+    .btn {
+      min-width: 132px;
+      min-height: 52px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: 0;
+      box-shadow: 0 14px 28px rgba(91, 64, 80, 0.14);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn:focus-visible {
+      outline: 4px solid rgba(255, 92, 154, 0.38);
+      outline-offset: 4px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(91, 64, 80, 0.18);
+    }
+
+    .yes-btn {
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-500), #ff8fbd);
+    }
+
+    .no-btn {
+      z-index: 30;
+      width: 132px;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff, #ffe9f3);
+      border: 2px solid rgba(255, 121, 172, 0.38);
+    }
+
+    .no-slot {
+      display: inline-block;
+      width: 132px;
+      min-height: 52px;
+      flex: 0 0 auto;
+    }
+
+    .no-btn.is-floating {
+      position: fixed;
+      left: var(--no-x, 16px);
+      top: var(--no-y, 16px);
+      margin: 0;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: left 0ms linear, top 0ms linear, transform 120ms ease;
+    }
+
+    .no-btn.is-ready {
+      visibility: visible;
+    }
+
+    .success {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(255, 243, 248, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .success.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .success-card {
+      position: relative;
+      width: min(94vw, 540px);
+      padding: clamp(30px, 7vw, 56px);
+      overflow: hidden;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      background: rgba(255, 250, 252, 0.94);
+      box-shadow: var(--shadow);
+      transform: scale(0.94) translateY(10px);
+      transition: transform 260ms ease;
+    }
+
+    .success.is-visible .success-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .success h2 {
+      margin: 0;
+      color: var(--pink-500);
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .success p {
+      margin: 16px auto 0;
+      color: var(--soft-ink);
+      font-size: clamp(1.05rem, 3vw, 1.28rem);
+      line-height: 1.6;
+    }
+
+    .plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      margin-top: 24px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--cream);
+      box-shadow: inset 0 0 0 2px rgba(255, 121, 172, 0.24);
+      font-weight: 900;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .confetti span {
+      position: absolute;
+      top: -20px;
+      width: 12px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--pink-400);
+      animation: fall 2.6s linear infinite;
+    }
+
+    .confetti span:nth-child(2n) {
+      background: var(--lavender);
+    }
+
+    .confetti span:nth-child(3n) {
+      background: var(--mint);
+    }
+
+    .confetti span:nth-child(4n) {
+      background: var(--peach);
+    }
+
+    .confetti span:nth-child(1) { left: 8%; animation-delay: 0s; }
+    .confetti span:nth-child(2) { left: 18%; animation-delay: -0.6s; }
+    .confetti span:nth-child(3) { left: 29%; animation-delay: -1.2s; }
+    .confetti span:nth-child(4) { left: 40%; animation-delay: -0.3s; }
+    .confetti span:nth-child(5) { left: 52%; animation-delay: -1.5s; }
+    .confetti span:nth-child(6) { left: 63%; animation-delay: -0.9s; }
+    .confetti span:nth-child(7) { left: 75%; animation-delay: -1.8s; }
+    .confetti span:nth-child(8) { left: 87%; animation-delay: -0.2s; }
+
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes floaty {
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-16px) rotate(8deg);
+      }
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(14px, -18px);
+      }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-24px) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(620px) rotate(260deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .page {
+        padding: 16px;
+      }
+
+      .card {
+        border-radius: 24px;
+      }
+
+      .buttons {
+        gap: 10px;
+      }
+
+      .btn {
+        min-width: 118px;
+        min-height: 50px;
+        padding-inline: 18px;
+      }
+
+      .no-btn,
+      .no-slot {
+        width: 118px;
+      }
+
+      .mascot {
+        width: 78px;
+        height: 78px;
+        font-size: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-labelledby="invite-title">
+    <span class="bubble one" aria-hidden="true"></span>
+    <span class="bubble two" aria-hidden="true"></span>
+    <span class="sparkle one" aria-hidden="true">✦</span>
+    <span class="sparkle two" aria-hidden="true">✧</span>
+    <span class="sparkle three" aria-hidden="true">✦</span>
+
+    <section class="card">
+      <div class="mascot" aria-hidden="true">🌸</div>
+      <p class="eyebrow">tiny invitation</p>
+      <h1 id="invite-title">Wanna hang out with me?</h1>
+      <p class="subtitle">There is a very serious mission waiting: snacks, laughs, and a cute little plan.</p>
+
+      <div class="buttons">
+        <button class="btn yes-btn" type="button" id="yesButton">Yes!</button>
+        <span class="no-slot" id="noSlot" aria-hidden="true"></span>
+        <button class="btn no-btn is-floating" type="button" id="noButton">Nope!</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="success" id="successOverlay" aria-live="polite" aria-hidden="true">
+    <div class="success-card">
+      <div class="confetti" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <h2>Yay!</h2>
+      <p id="successMessage"></p>
+      <div class="plan-pill" id="planPill"></div>
+    </div>
+  </section>
+
+  <script>
+    (function bootstrapInvitation() {
+      function init($) {
+    const hangoutDate = "Saturday, June 6";
+    const hangoutTime = "3:00 PM";
+    const hangoutPlan = "bubble tea and a walk";
+
+    const hasJQuery = false;
+    const noButton = document.getElementById("noButton");
+    const noSlot = document.getElementById("noSlot");
+    const yesButton = document.getElementById("yesButton");
+    const successOverlay = document.getElementById("successOverlay");
+    const successMessage = document.getElementById("successMessage");
+    const planPill = document.getElementById("planPill");
+    const $noButton = hasJQuery ? $("#noButton") : null;
+    const $noSlot = hasJQuery ? $("#noSlot") : null;
+    const $yesButton = hasJQuery ? $("#yesButton") : null;
+    const $window = hasJQuery ? $(window) : null;
+
+    let lastMoveTime = 0;
+    let hasRunAway = false;
+
+    function randomBetween(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function getButtonWidth() {
+      return hasJQuery ? $noButton.outerWidth() : noButton.offsetWidth;
+    }
+
+    function getButtonHeight() {
+      return hasJQuery ? $noButton.outerHeight() : noButton.offsetHeight;
+    }
+
+    function getSlotPosition() {
+      if (hasJQuery) {
+        const offset = $noSlot.offset();
+        return {
+          left: offset.left - window.scrollX,
+          top: offset.top - window.scrollY
+        };
+      }
+
+      const slotBox = noSlot.getBoundingClientRect();
+      return {
+        left: slotBox.left,
+        top: slotBox.top
+      };
+    }
+
+    function getViewport() {
+      const visual = window.visualViewport;
+
+      return {
+        width: Math.max(1, visual ? visual.width : window.innerWidth),
+        height: Math.max(1, visual ? visual.height : window.innerHeight),
+        left: visual ? visual.offsetLeft : 0,
+        top: visual ? visual.offsetTop : 0
+      };
+    }
+
+    function getEscapeBounds(buttonWidth, buttonHeight) {
+      const padding = 12;
+      const view = getViewport();
+      const isPhoneSized = view.width <= 480;
+      const limitWidth = isPhoneSized ? 360 : 1440;
+      const limitHeight = isPhoneSized ? 412 : 733;
+      const fieldWidth = Math.min(view.width, limitWidth);
+      const fieldHeight = Math.min(view.height, limitHeight);
+      const fieldLeft = view.left + Math.max(0, (view.width - fieldWidth) / 2);
+      const fieldTop = view.top + Math.max(0, (view.height - fieldHeight) / 2);
+      const minX = fieldLeft + padding;
+      const minY = fieldTop + padding;
+      const maxX = Math.max(minX, fieldLeft + fieldWidth - buttonWidth - padding);
+      const maxY = Math.max(minY, fieldTop + fieldHeight - buttonHeight - padding);
+
+      return {
+        minX,
+        minY,
+        maxX,
+        maxY,
+        width: fieldWidth,
+        height: fieldHeight
+      };
+    }
+
+    function placeNoButtonAt(x, y) {
+      const buttonWidth = getButtonWidth();
+      const buttonHeight = getButtonHeight();
+      const bounds = getEscapeBounds(buttonWidth, buttonHeight);
+      const safeX = clamp(Number.isFinite(x) ? x : bounds.minX, bounds.minX, bounds.maxX);
+      const safeY = clamp(Number.isFinite(y) ? y : bounds.minY, bounds.minY, bounds.maxY);
+
+      if (hasJQuery) {
+        $noButton
+          .css("--no-x", `${Math.round(safeX)}px`)
+          .css("--no-y", `${Math.round(safeY)}px`)
+          .addClass("is-ready");
+        return;
+      }
+
+      noButton.style.setProperty("--no-x", `${Math.round(safeX)}px`);
+      noButton.style.setProperty("--no-y", `${Math.round(safeY)}px`);
+      noButton.classList.add("is-ready");
+    }
+
+    function alignNoButtonWithSlot() {
+      const slotPosition = getSlotPosition();
+      const buttonWidth = getButtonWidth();
+      const buttonHeight = getButtonHeight();
+      const bounds = getEscapeBounds(buttonWidth, buttonHeight);
+
+      placeNoButtonAt(
+        clamp(slotPosition.left, bounds.minX, bounds.maxX),
+        clamp(slotPosition.top, bounds.minY, bounds.maxY)
+      );
+    }
+
+    function moveNoButton(pointerX, pointerY) {
+      const buttonWidth = getButtonWidth();
+      const buttonHeight = getButtonHeight();
+      const bounds = getEscapeBounds(buttonWidth, buttonHeight);
+      const avoidRadius = Math.max(120, Math.min(bounds.width, bounds.height) * 0.22);
+      let nextX = bounds.minX;
+      let nextY = bounds.minY;
+
+      for (let attempt = 0; attempt < 35; attempt += 1) {
+        nextX = randomBetween(bounds.minX, bounds.maxX);
+        nextY = randomBetween(bounds.minY, bounds.maxY);
+
+        if (typeof pointerX !== "number" || typeof pointerY !== "number") {
+          break;
+        }
+
+        const centerX = nextX + buttonWidth / 2;
+        const centerY = nextY + buttonHeight / 2;
+        const distanceFromPointer = Math.hypot(centerX - pointerX, centerY - pointerY);
+
+        if (distanceFromPointer > avoidRadius) {
+          break;
+        }
+      }
+
+      hasRunAway = true;
+      placeNoButtonAt(nextX, nextY);
+    }
+
+    function getPointer(event) {
+      const originalEvent = event.originalEvent || event;
+      const touch = originalEvent.touches && originalEvent.touches[0];
+
+      return {
+        x: touch ? touch.clientX : originalEvent.clientX,
+        y: touch ? touch.clientY : originalEvent.clientY
+      };
+    }
+
+    function runAwayFromEvent(event) {
+      event.preventDefault();
+      const pointer = getPointer(event);
+      moveNoButton(pointer.x, pointer.y);
+    }
+
+    function runAwayWhenPointerIsClose(event) {
+      if (noButton.hidden) {
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastMoveTime < 120) {
+        return;
+      }
+
+      const buttonBox = noButton.getBoundingClientRect();
+      const buttonCenterX = buttonBox.left + buttonBox.width / 2;
+      const buttonCenterY = buttonBox.top + buttonBox.height / 2;
+      const pointer = getPointer(event);
+      const distanceFromButton = Math.hypot(pointer.x - buttonCenterX, pointer.y - buttonCenterY);
+      const dangerZone = getViewport().width <= 480 ? 110 : 140;
+
+      if (distanceFromButton < dangerZone) {
+        lastMoveTime = now;
+        moveNoButton(pointer.x, pointer.y);
+      }
+    }
+
+    function acceptInvitation() {
+      successMessage.textContent = `Awesome! Let's hang out on ${hangoutDate} at ${hangoutTime}.`;
+      planPill.textContent = `🌷 ${hangoutPlan}`;
+      successOverlay.classList.add("is-visible");
+      successOverlay.setAttribute("aria-hidden", "false");
+      noButton.hidden = true;
+      yesButton.disabled = true;
+    }
+
+    function handleResize() {
+      if (!noButton.hidden) {
+        moveNoButton();
+      }
+    }
+
+    if (hasJQuery) {
+      $noButton.on("mouseenter mouseover click touchstart", runAwayFromEvent);
+      $noButton.on("focus", function () {
+        moveNoButton();
+      });
+      $yesButton.on("click", acceptInvitation);
+      $window.on("pointermove mousemove", runAwayWhenPointerIsClose);
+      $window.on("resize", handleResize);
+    } else {
+      noButton.addEventListener("pointerenter", runAwayFromEvent);
+      noButton.addEventListener("pointerover", runAwayFromEvent);
+      noButton.addEventListener("pointerdown", runAwayFromEvent);
+      noButton.addEventListener("mouseover", runAwayFromEvent);
+      noButton.addEventListener("click", runAwayFromEvent);
+      noButton.addEventListener("focus", function () {
+        moveNoButton();
+      });
+      noButton.addEventListener("touchstart", runAwayFromEvent, { passive: false });
+      yesButton.addEventListener("click", acceptInvitation);
+      window.addEventListener("pointermove", runAwayWhenPointerIsClose);
+      window.addEventListener("mousemove", runAwayWhenPointerIsClose);
+      window.addEventListener("resize", handleResize);
+      window.addEventListener("orientationchange", function () {
+        window.setTimeout(handleResize, 120);
+      });
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", handleResize);
+        window.visualViewport.addEventListener("scroll", handleResize);
+      }
+    }
+
+    moveNoButton();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          init(null);
+        });
+      } else {
+        init(null);
+      }
+    }());
+  </script>
+</body>
+</html>
